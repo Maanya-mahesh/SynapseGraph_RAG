@@ -13,7 +13,7 @@ class EvaluationMetricsResult:
     retrieval_latency_sec: float
 
 class GraphRAGEvaluator: #Evaluates SynapseGraph-RAG context precision, recall, & torr too
-    def compute_torr(self, raw_chunks: List[str], extracted_triples: List[Any]) -&gt; float: #torr added 
+    def compute_torr(self, raw_chunks: List[str], extracted_triples: List[Any]) -> float: #torr added 
         raw_tokens = sum(len(c.split()) for c in raw_chunks)
         triple_tokens = sum(
             len(f"{getattr(t, 'subject', '')} {getattr(t, 'predicate', '')} {getattr(t, 'object', '')}".split())
