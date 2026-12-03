@@ -14,7 +14,7 @@ class LocalVectorStore:# Manages local persistent ChromaDB vector storage with d
         self,
         persist_directory: str = "./chroma_db",
         model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
-    ) -&gt; None:
+    ) -> None:
         self.persist_directory = persist_directory
         self.model_name = model_name
 
@@ -34,7 +34,7 @@ class LocalVectorStore:# Manages local persistent ChromaDB vector storage with d
             metadata={"hnsw:space": "cosine"}
         )
 
-    def _generate_embeddings(self, texts: List[str]) -&gt; List[List[float]]: #Generates dense vector embeddings using sentence-transformers
+    def _generate_embeddings(self, texts: List[str]) -> List[List[float]]: #Generates dense vector embeddings using sentence-transformers
         if not texts:
             return []
         embeddings = self.embedding_model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
@@ -45,7 +45,7 @@ class LocalVectorStore:# Manages local persistent ChromaDB vector storage with d
         chunk_ids: List[str],
         texts: List[str],
         metadatas: List[Dict[str, Any]]
-    ) -&gt; None: #Indexes layout-aware prose text chunks into the 'prose_chunks' collections
+    ) -> None: #Indexes layout-aware prose text chunks into the 'prose_chunks' collections
         if not texts or len(texts) != len(chunk_ids) or len(texts) != len(metadatas):
             raise ValueError("Mismatched lengths among chunk_ids, texts, and metadatas.")
 
@@ -65,7 +65,7 @@ class LocalVectorStore:# Manages local persistent ChromaDB vector storage with d
         summary_ids: List[str],
         summaries: List[str],
         metadatas: List[Dict[str, Any]]
-    ) -&gt; None: #Indexes Leiden community summaries into the 'community_summaries' collection
+    ) -> None: #Indexes Leiden community summaries into the 'community_summaries' collection
         if not summaries or len(summaries) != len(summary_ids) or len(summaries) != len(metadatas):
             raise ValueError("Mismatched lengths among summary_ids, summaries, and metadatas.")
 
@@ -85,7 +85,7 @@ class LocalVectorStore:# Manages local persistent ChromaDB vector storage with d
         query_text: str,
         n_results: int = 5,
         where_filter: Optional[Dict[str, Any]] = None
-    ) -&gt; Dict[str, Any]: #Executes semantic similarity search over prose_chunks with optional metadata filtering
+    ) -> Dict[str, Any]: #Executes semantic similarity search over prose_chunks with optional metadata filtering
         query_embedding = self._generate_embeddings([query_text])[0]
         
         query_kwargs = {
@@ -102,7 +102,7 @@ class LocalVectorStore:# Manages local persistent ChromaDB vector storage with d
         query_text: str,
         n_results: int = 3,
         where_filter: Optional[Dict[str, Any]] = None
-    ) -&gt; Dict[str, Any]: #Executes semantic similarity search over community_summaries with optional metadata filtering
+    ) -> Dict[str, Any]: #Executes semantic similarity search over community_summaries with optional metadata filtering
         query_embedding = self._generate_embeddings([query_text])[0]
 
         query_kwargs = {
