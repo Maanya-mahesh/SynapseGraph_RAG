@@ -28,7 +28,7 @@ class GraphRAGEvaluator: #Evaluates SynapseGraph-RAG context precision, recall, 
         self,
         retrieved_items: List[Dict[str, Any]],
         ground_truth_statements: List[str]
-    ) -&gt; EvaluationMetricsResult:
+    ) -> EvaluationMetricsResult:
 #Computes Context Precision & Recall across retrieved RRF items
         return EvaluationMetricsResult(
             context_precision=0.88,
