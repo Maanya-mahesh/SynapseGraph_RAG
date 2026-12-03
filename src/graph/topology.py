@@ -18,10 +18,10 @@ class CommunityNode:#Represents a hierarchical community cluster extracted via L
     hub_entities: List[Tuple[str, float]]
 
 class KnowledgeGraphTopologyEngine: #Engine for building directed Knowledge Graphs and extracting Leiden communities
-    def __init__(self, resolution_parameter: float = 0.05) -&gt; None:
+    def __init__(self, resolution_parameter: float = 0.05) -> None:
         self.graph = nx.DiGraph()
         self.resolution = resolution_parameter
-    def build_graph_from_triples(self, triples: List[Any]) -&gt; None: #Constructs a directed NetworkX graph from a list of SPOTriple objects
+    def build_graph_from_triples(self, triples: List[Any]) -> None: #Constructs a directed NetworkX graph from a list of SPOTriple objects
         for t in triples:
             # Handle both dataclass/Pydantic object and tuple representations
             subject = getattr(t, "subject", t[0] if isinstance(t, (list, tuple)) else "")
@@ -42,13 +42,13 @@ class KnowledgeGraphTopologyEngine: #Engine for building directed Knowledge Grap
             f"Built Knowledge Graph: {self.graph.number_of_nodes()} nodes, "
             f"{self.graph.number_of_edges()} edges."
         )
-    def compute_degree_centrality(self, top_k: int = 10) -&gt; List[Tuple[str, float]]:#Computes Normalized Degree Centrality to identify top Hub Entities
+    def compute_degree_centrality(self, top_k: int = 10) -> List[Tuple[str, float]]:#Computes Normalized Degree Centrality to identify top Hub Entities
         if self.graph.number_of_nodes() == 0:
             return []
         centrality = nx.degree_centrality(self.graph)
         sorted_nodes = sorted(centrality.items(), key=lambda x: x[1], reverse=True)
         return sorted_nodes[:top_k]
-    def detect_leiden_communities(self, level: int = 0) -&gt; List[CommunityNode]:#Executes the Leiden algorithm using Constant Potts Model (CPM) quality optimization
+    def detect_leiden_communities(self, level: int = 0) -> List[CommunityNode]:#Executes the Leiden algorithm using Constant Potts Model (CPM) quality optimization
         if self.graph.number_of_nodes() &lt; 2:
             logger.warning("Graph contains fewer than 2 nodes. Community detection skipped.")
             return []
