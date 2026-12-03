@@ -14,12 +14,12 @@ fuses candidate rankings using Reciprocal Rank Fusion (RRF) """
         graph_engine: KnowledgeGraphTopologyEngine,
         vector_store: LocalVectorStore,
         rrf_k: int = 60
-    ) -&gt; None:
+    ) -> None:
         self.graph_engine = graph_engine
         self.vector_store = vector_store
         self.rrf_k = rrf_k
 
-    def _execute_route_a_graph(self, query_text: str, top_k: int = 5) -&gt; List[Dict[str, Any]]: #Route A: Executes topological graph traversal and community summary retrieval
+    def _execute_route_a_graph(self, query_text: str, top_k: int = 5) -> List[Dict[str, Any]]: #Route A: Executes topological graph traversal and community summary retrieval
         results = []
         # 1 Fetch relevant community summaries from vector store summary collection
         summary_matches = self.vector_store.query_community_summaries(query_text, n_results=top_k)
@@ -38,7 +38,7 @@ fuses candidate rankings using Reciprocal Rank Fusion (RRF) """
 
         return results
 
-    def _execute_route_b_vector(self, query_text: str, top_k: int = 5) -&gt; List[Dict[str, Any]]: #Route B: Executes dense vector similarity search over prose_chunks
+    def _execute_route_b_vector(self, query_text: str, top_k: int = 5) -> List[Dict[str, Any]]: #Route B: Executes dense vector similarity search over prose_chunks
         
         prose_matches = self.vector_store.query_prose_chunks(query_text, n_results=top_k)
         if prose_matches and "documents" in prose_matches and prose_matches["documents"]:
@@ -61,7 +61,7 @@ fuses candidate rankings using Reciprocal Rank Fusion (RRF) """
         query_text: str,
         top_k_final: int = 5,
         route_top_k: int = 10
-    ) -&gt; List[Dict[str, Any]]: #Executes Dual-Route retrieval and merges candidate lists via Reciprocal Rank Fusion
+    ) -> List[Dict[str, Any]]: #Executes Dual-Route retrieval and merges candidate lists via Reciprocal Rank Fusion
         logger.info(f"Executing Dual-Route Search for query: '{query_text}'")
         # Step 1: Parallel Route Execution
         route_a_list = self._execute_route_a_graph(query_text, top_k=route_top_k)
