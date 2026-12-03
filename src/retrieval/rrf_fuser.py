@@ -7,8 +7,7 @@ from src.indexing.vector_store import LocalVectorStore
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-class DualRouteRRFRetriever:"""Executes parallel Dual-Route retrieval (Graph Traversal + Dense Vector Search) &
-fuses candidate rankings using Reciprocal Rank Fusion (RRF) """
+class DualRouteRRFRetriever:
     def __init__(
         self,
         graph_engine: KnowledgeGraphTopologyEngine,
