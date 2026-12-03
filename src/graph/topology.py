@@ -49,7 +49,7 @@ class KnowledgeGraphTopologyEngine: #Engine for building directed Knowledge Grap
         sorted_nodes = sorted(centrality.items(), key=lambda x: x[1], reverse=True)
         return sorted_nodes[:top_k]
     def detect_leiden_communities(self, level: int = 0) -> List[CommunityNode]:#Executes the Leiden algorithm using Constant Potts Model (CPM) quality optimization
-        if self.graph.number_of_nodes() &lt; 2:
+        if self.graph.number_of_nodes() < 2:
             logger.warning("Graph contains fewer than 2 nodes. Community detection skipped.")
             return []
         # Convert directed graph to undirected for community clustering
